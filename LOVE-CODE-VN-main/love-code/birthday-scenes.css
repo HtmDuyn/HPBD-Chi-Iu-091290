@@ -893,3 +893,13 @@ body.letter-active #birthday {
 .final-pair img, .memory-photo img, #memory-orbit img { box-shadow:0 0 0 1px #2d1c12, 0 0 0 2px #b78a57; }
 .final-pair figcaption { color:#ffe8cc; text-shadow:0 1px 2px #241309; }
 #memory-orbit figure { padding:5px 5px 10px; }
+
+/* Light honey-oak wood, with a warmer golden finish. */
+.memory-photo, .final-pair figure, #memory-orbit figure {
+  background-color:#c59a5c;
+  background-image:repeating-linear-gradient(93deg,#fff5d51a 0px,#7043191a 2px,transparent 4px,#e7bb7433 7px,transparent 13px),linear-gradient(125deg,#e2bf83,#b6884e 48%,#d5ac6a 76%,#a6763e);
+  border-color:#a47943;
+  box-shadow:inset 0 0 0 1px #f5dca5, inset 0 0 0 4px #91633344,0 6px 20px #0009;
+}
+.final-pair img,.memory-photo img,#memory-orbit img {box-shadow:0 0 0 1px #8b6035,0 0 0 2px #efce94;}
+.final-pair figcaption {color:#482d16;text-shadow:0 1px 1px #ffe8b077;}
