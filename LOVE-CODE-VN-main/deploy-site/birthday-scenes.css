@@ -876,3 +876,7 @@ body.letter-active #birthday {
 .final-pair-stage .final-solo img { height:min(51vh,460px); object-fit:contain; }
 #final-memories.visible.ending-fade-out { opacity:0; pointer-events:none; }
 @media(max-width:620px){ .final-pair-stage .final-solo figure{width:min(62vw,280px);} .final-pair-stage .final-solo img{height:min(44vh,360px);} }
+
+/* Warm dark rose-gold photo frames, consistent throughout the memory scenes. */
+.memory-photo, .final-pair figure, #memory-orbit figure { background: #49302e; border: 1px solid #bd8b65; box-shadow: 0 5px 20px #0008; }
+.final-pair figcaption { color: #ffe1b5; }
