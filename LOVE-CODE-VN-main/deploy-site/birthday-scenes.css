@@ -893,3 +893,8 @@ body.letter-active #birthday {
 .final-pair img, .memory-photo img, #memory-orbit img { box-shadow:0 0 0 1px #2d1c12, 0 0 0 2px #b78a57; }
 .final-pair figcaption { color:#ffe8cc; text-shadow:0 1px 2px #241309; }
 #memory-orbit figure { padding:5px 5px 10px; }
+
+#memory-orbit figure { left:0; top:0; offset-path:none; animation:none; will-change:transform; }
+.final-pair-stage { width:min(62vw,740px); }
+.final-pair img {height:min(32vh,300px);}
+@media(max-width:620px){.final-pair-stage{width:70vw;}.final-pair img{height:min(28vh,220px);}}

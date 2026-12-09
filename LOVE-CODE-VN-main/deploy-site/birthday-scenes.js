@@ -186,6 +186,23 @@
       frame.style.setProperty('--delay', (-i / small.length * 75) + 's');
       orbit.appendChild(frame);
     });
+    var frames = Array.from(orbit.children);
+    var started = performance.now();
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function moveHeart(now) {
+      if (!ending.isConnected || ending.hidden) return;
+      var w = orbit.clientWidth, h = orbit.clientHeight;
+      var rx = Math.max(1, (w - (w < 620 ? 64 : 120))/2);
+      var ry = Math.max(1, (h - 155)/2);
+      frames.forEach(function(frame,i) {
+        var t = ((reduce ? 0 : (now-started)/75000) + i/frames.length)*Math.PI*2;
+        var x = w/2 + rx*Math.pow(Math.sin(t),3);
+        var y = h*.46 - ry*(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t)+2.5)/15;
+        frame.style.transform = 'translate3d('+x+'px,'+y+'px,0) translate(-50%,-50%)';
+      });
+      if (!reduce) requestAnimationFrame(moveHeart);
+    }
+    requestAnimationFrame(moveHeart);
     requestAnimationFrame(function(){ ending.classList.add('visible'); });
     var pairs = Array.from(ending.querySelectorAll('.final-pair'));
     function advancePair(index, fadeInDuration) {
