@@ -44,7 +44,10 @@
   // Begin loading before the heart animation, rather than waiting for the candle.
   prepareSong().catch(function () { });
   song.addEventListener('ended', function () {
-    if (songWanted) { song.currentTime = songStart; playSong(); }
+    songWanted = false;
+    songPlaying = false;
+    window.musicEnabled = false;
+    updateSongButton();
   });
 
   var api = window.BirthdayScenes = {
@@ -87,12 +90,12 @@
       await prepareSong();
       if (!songWanted) return;
       song.muted = false;
-      song.volume = api.letterStarted ? .06 : 0;
+      song.volume = .06;
       await song.play();
       songPlaying = !song.paused;
       window.musicEnabled = songPlaying;
       updateSongButton();
-      if (api.letterStarted && songPlaying) fadeSongIn();
+      if (songPlaying) fadeSongIn();
     } catch (error) {
       songPlaying = false;
       updateSongButton();
@@ -139,7 +142,6 @@
     window.musicTimer = null;
     window.musicEnabled = false;
     if (window.audioContext) window.audioContext.suspend().catch(function () { });
-    if (songPrepared) song.currentTime = songStart;
     playSong();
     sceneTimer = setTimeout(showLetter, 3000);
   });
@@ -290,12 +292,7 @@
     lightLetterBackground();
     var letterContainer = document.querySelector('.love-letter');
     if (letterContainer) letterContainer.scrollTop = 0;
-    if (songPrepared && songWanted) {
-      song.currentTime = songStart;
-      song.volume = .06;
-      if (song.paused) playSong();
-      else fadeSongIn();
-    }
+    // The vocal track is already started by the candle click. Never seek or restart it here.
     document.body.classList.add('letter-active');
     document.getElementById('birthday').setAttribute('aria-hidden', 'true');
     document.getElementById('letter-scene').setAttribute('aria-hidden', 'false');
