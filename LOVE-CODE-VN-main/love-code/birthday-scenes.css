@@ -871,3 +871,8 @@ body.letter-active #birthday {
 @keyframes pair-appear { from {opacity:0;} to {opacity:1;} }
 @media(max-width:620px){.final-pair-stage{width:82vw;}}
 @media(prefers-reduced-motion:reduce){.final-pair.pair-fade-out,.final-pair.pair-fade-in{animation-duration:.01s;}}
+
+.final-pair-stage .final-solo figure { width:min(56vw,340px); }
+.final-pair-stage .final-solo img { height:min(51vh,460px); object-fit:contain; }
+#final-memories.visible.ending-fade-out { opacity:0; pointer-events:none; }
+@media(max-width:620px){ .final-pair-stage .final-solo figure{width:min(62vw,280px);} .final-pair-stage .final-solo img{height:min(44vh,360px);} }

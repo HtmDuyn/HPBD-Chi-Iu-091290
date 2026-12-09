@@ -189,7 +189,20 @@
     requestAnimationFrame(function(){ ending.classList.add('visible'); });
     var pairs = Array.from(ending.querySelectorAll('.final-pair'));
     function advancePair(index, fadeInDuration) {
-      if (index + 1 >= pairs.length) return;
+      if (index + 1 >= pairs.length) {
+        pairTimer = setTimeout(function() {
+          // Fade the entire ending, including the orbit, together.
+          ending.classList.add('ending-fade-out');
+          var replay = document.getElementById('replay-btn');
+          replay.style.transition = 'opacity 1.6s ease';
+          replay.style.opacity = '0';
+          replay.disabled = true;
+          pairSwapTimer = setTimeout(function() {
+            window.location.reload();
+          }, 1600);
+        }, fadeInDuration + 3000);
+        return;
+      }
       pairTimer = setTimeout(function() {
         var current = pairs[index], next = pairs[index + 1];
         current.classList.remove('pair-fade-in');
