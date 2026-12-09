@@ -3,16 +3,55 @@
 
   var config = window.BIRTHDAY_MEDIA || {};
   var photos = (config.images || []).slice();
+  var song = document.getElementById('love-song');
+  var musicButton = document.getElementById('music-toggle');
   var blowButton = document.getElementById('blow-candle');
+  var songPlaying = false;
+  var songWanted = false;
+  var songStart = Math.max(0, Number(config.songStart) || 35);
+  var songPrepared = false;
+  var songObjectUrl;
+  var songLoading;
+  var volumeAnimation;
   var sceneTimer;
   var memoryTimers = [];
   var memoriesRunning = false;
   var photoIndex = 0;
   var typingTimer;
+  // Load the complete local MP3 so seeking also works on Python's static server.
+  function prepareSong() {
+    if (!songLoading) songLoading = (async function () {
+      var response = await fetch(config.song || 'assets/ordinary.mp3');
+      if (!response.ok) throw new Error('MP3 HTTP ' + response.status);
+      var blob = await response.blob();
+      songObjectUrl = URL.createObjectURL(blob);
+      await new Promise(function (resolve, reject) {
+        song.addEventListener('loadedmetadata', resolve, { once: true });
+        song.addEventListener('error', reject, { once: true });
+        song.src = songObjectUrl;
+        song.preload = 'auto';
+        song.loop = false;
+        song.load();
+      });
+      songPrepared = true;
+      song.currentTime = Math.min(songStart, Math.max(0, song.duration - 1));
+    })().catch(function (error) {
+      songLoading = null;
+      throw error;
+    });
+    return songLoading;
+  }
+  // Begin loading before the heart animation, rather than waiting for the candle.
+  prepareSong().catch(function () { });
+  song.addEventListener('ended', function () {
+    if (songWanted) { song.currentTime = songStart; playSong(); }
+  });
+
   var api = window.BirthdayScenes = {
     candleBlown: false,
     letterStarted: false,
-    enableCandle: enableCandle
+    enableCandle: enableCandle,
+    toggleSong: toggleSong
   };
 
   // Photos ship with the project; no browser storage or file selection is needed.
@@ -21,6 +60,56 @@
     if (api.candleBlown) return;
     blowButton.hidden = false;
     document.getElementById('candle-hint').hidden = false;
+  }
+
+  function updateSongButton() {
+    musicButton.setAttribute('aria-pressed', String(songPlaying));
+    musicButton.textContent = songPlaying ? '♫ Tắt nhạc' : '♫ Phát Ordinary';
+  }
+
+  function fadeSongIn() {
+    cancelAnimationFrame(volumeAnimation);
+    var startedAt = performance.now();
+    var initialVolume = song.volume;
+    function step(now) {
+      if (!songWanted || song.paused) return;
+      var progress = Math.min(1, (now - startedAt) / 5000);
+      var eased = progress * progress * (3 - 2 * progress);
+      song.volume = initialVolume + (.65 - initialVolume) * eased;
+      if (progress < 1) volumeAnimation = requestAnimationFrame(step);
+    }
+    volumeAnimation = requestAnimationFrame(step);
+  }
+
+  async function playSong() {
+    songWanted = true;
+    try {
+      await prepareSong();
+      if (!songWanted) return;
+      song.muted = false;
+      song.volume = api.letterStarted ? .06 : 0;
+      await song.play();
+      songPlaying = !song.paused;
+      window.musicEnabled = songPlaying;
+      updateSongButton();
+      if (api.letterStarted && songPlaying) fadeSongIn();
+    } catch (error) {
+      songPlaying = false;
+      updateSongButton();
+      musicButton.textContent = '\u266b B\u1ea5m \u0111\u1ec3 ph\u00e1t nh\u1ea1c';
+      console.error('Could not play local birthday MP3:', error);
+    }
+  }
+
+  function toggleSong() {
+    if (songPlaying || (songWanted && !songPrepared)) {
+      songWanted = false;
+      cancelAnimationFrame(volumeAnimation);
+      song.pause();
+      songPlaying = false;
+      window.musicEnabled = false;
+      updateSongButton();
+    } else playSong();
   }
 
   blowButton.addEventListener('click', function () {
@@ -45,16 +134,21 @@
     setTimeout(function () { transition.replaceChildren(); }, 5600);
     document.getElementById('wishes').replaceChildren();
 
+    // Stop the music box and start the vocal track within the candle click.
+    clearInterval(window.musicTimer);
+    window.musicTimer = null;
+    window.musicEnabled = false;
+    if (window.audioContext) window.audioContext.suspend().catch(function () { });
+    if (songPrepared) song.currentTime = songStart;
+    playSong();
     sceneTimer = setTimeout(showLetter, 3000);
   });
 
   var letterLines = [
-    'Chúc mừng sinh nhật chị yêu! ♡',
-    'Em chúc chị tuổi mới thật nhiều sức khỏe, bình an và có thêm nhiều lý do để mỉm cười.',
-    'Mong những điều chị đang ấp ủ sẽ dần thành hiện thực, theo cách khiến chị thấy vui và tự hào.',
-    'Cảm ơn chị vì đã luôn quan tâm và thương em theo cách riêng của chị.',
-    'Bận đến mấy chị cũng nhớ dành chút thời gian làm điều mình thích và nghỉ ngơi nha.',
-    'Chúc chị có một ngày sinh nhật thật vui. Em thương chị nhiều! ♡'
+    'Chúc chị yêu tuổi mới vui vẻ, luôn hạnh phúc và cười thật nhiều nhen!',
+    'Em mong chị sẽ bớt lo toan, muộn phiền. Có chuyện gì thì cứ chia sẻ với em, chị đừng phải suy nghĩ hay gồng gánh quá nhiều nha.',
+    'Mong chị tuổi mới luôn bình an và có thật là nhiều xiền nháaa!',
+    'Happy birthday chị iuuu! ♡'
   ].map(function (line) { return line.normalize('NFC'); });
 
   var letterNodes = [];
@@ -141,6 +235,12 @@
     lightLetterBackground();
     var letterContainer = document.querySelector('.love-letter');
     if (letterContainer) letterContainer.scrollTop = 0;
+    if (songPrepared && songWanted) {
+      song.currentTime = songStart;
+      song.volume = .06;
+      if (song.paused) playSong();
+      else fadeSongIn();
+    }
     document.body.classList.add('letter-active');
     document.getElementById('birthday').setAttribute('aria-hidden', 'true');
     document.getElementById('letter-scene').setAttribute('aria-hidden', 'false');
@@ -206,5 +306,8 @@
     clearTimeout(typingTimer);
     memoriesRunning = false;
     memoryTimers.forEach(clearTimeout);
+    song.pause();
+    cancelAnimationFrame(volumeAnimation);
+    if (songObjectUrl) URL.revokeObjectURL(songObjectUrl);
   });
 })();

@@ -226,7 +226,13 @@ body.letter-active #birthday {
   width: clamp(140px, 16vw, 215px);
   height: clamp(185px, 31vh, 275px);
   margin: 0;
+  padding: 5px 5px 17px;
+  box-sizing: border-box;
+  background: #f8e5dd;
+  border: 1px solid #ffe7d655;
+  border-radius: 3px;
   opacity: 0;
+  box-shadow: 0 12px 45px #0008;
   animation: remember 6.4s ease-in-out both;
 }
 
@@ -255,7 +261,7 @@ body.letter-active #birthday {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 8px 14px #0008);
+  background: #201a20;
 }
 
 /* One second to appear, four seconds clear, then 1.4 seconds to dissolve. */
@@ -320,11 +326,6 @@ body.letter-active #birthday {
 
 .letter-active .love-letter {
   animation: letter-arrive 1.8s ease both;
-}
-
-.letter-active .love-letter.letter-leaving {
-  animation: none;
-  pointer-events: none;
 }
 
 @keyframes letter-arrive {
@@ -427,103 +428,6 @@ body.letter-active #birthday {
 .letter-complete .letter-signature {
   opacity: 1;
   transform: none;
-}
-
-#final-memories:not([hidden]) {
-  --orbit-size: clamp(28px, min(9vw, 10dvh), 76px);
-  --pair-padding: calc(var(--orbit-size) * 1.65);
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  max-width: 1250px;
-  margin-inline: auto;
-  overflow: hidden;
-  animation: memories-arrive 1.3s ease-out both;
-}
-
-#memory-orbit {
-  display: none;
-  position: absolute;
-  inset: var(--orbit-size) calc(var(--orbit-size) / 2 + 9px) calc(var(--orbit-size) + 35px);
-  pointer-events: none;
-}
-
-@supports (offset-path: inset(0 round 30px)) {
-  #memory-orbit {
-    display: block;
-  }
-
-  #memory-orbit img {
-    position: absolute;
-    width: var(--orbit-size);
-    height: calc(var(--orbit-size) * 1.15);
-    object-fit: contain;
-    filter: drop-shadow(0 4px 8px #0008);
-    offset-path: inset(0 round 30px);
-    offset-rotate: 0deg;
-    offset-distance: calc(var(--orbit-progress) * 100%);
-    animation: orbit-memories 52s linear infinite;
-    animation-delay: calc(var(--orbit-progress) * -52s);
-  }
-}
-
-@keyframes orbit-memories {
-  from { offset-distance: 0%; }
-  to { offset-distance: 100%; }
-}
-
-.final-memory-pair:not([hidden]) {
-  position: absolute;
-  inset: var(--pair-padding) calc(var(--orbit-size) + 22px) calc(var(--pair-padding) + 35px);
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
-  place-content: safe center;
-  align-items: center;
-  gap: clamp(18px, 4vw, 54px);
-}
-
-#final-memories figure {
-  margin: 0;
-  text-align: center;
-}
-
-.final-memory-pair img {
-  display: block;
-  width: auto;
-  height: auto;
-  max-width: 100%;
-  max-height: min(calc(100dvh - 2 * var(--pair-padding) - 80px), 610px);
-  margin-inline: auto;
-  object-fit: contain;
-  border-radius: 4px;
-}
-
-#final-memories figcaption {
-  margin-top: 9px;
-  color: #f6d7bd;
-  font: clamp(18px, 2.4vw, 25px) 'Birthday Hand', 'Segoe Print', cursive;
-}
-
-@keyframes memories-arrive {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@media (max-width: 620px) and (orientation: portrait) {
-  .final-memory-pair:not([hidden]) {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .final-memory-pair img {
-    max-height: calc((100dvh - 2 * var(--pair-padding) - 120px) / 2);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #final-memories:not([hidden]),
-  #memory-orbit img {
-    animation: none;
-  }
 }
 
 .letter-kiss {
@@ -734,7 +638,7 @@ body.letter-active #birthday {
   pointer-events: auto;
 }
 
-#replay-btn:not([hidden]) {
+#replay-btn {
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -794,6 +698,7 @@ body.letter-active #birthday {
   .memory-photo {
     width: 105px;
     height: 145px;
+    padding: 3px 3px 10px;
   }
 
   .memory-slot-0 {

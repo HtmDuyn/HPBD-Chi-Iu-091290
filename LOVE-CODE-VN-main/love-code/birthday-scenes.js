@@ -18,7 +18,6 @@
   var memoriesRunning = false;
   var photoIndex = 0;
   var typingTimer;
-  var letterEndingTimer;
   // Load the complete local MP3 so seeking also works on Python's static server.
   function prepareSong() {
     if (!songLoading) songLoading = (async function () {
@@ -156,62 +155,18 @@
   var lineIndex = 0;
   var characterIndex = 0;
   var letters = [];
-  function completeLetter(readingDelay) {
-    document.getElementById('finish-letter').hidden = true;
+  function completeLetter() {
+    var finishBtn = document.getElementById('finish-letter');
+    if (finishBtn) finishBtn.hidden = true;
     var loveLetter = document.querySelector('.love-letter');
-    loveLetter.classList.add('letter-complete');
-    memoriesRunning = false;
-    memoryTimers.forEach(clearTimeout);
-    letterEndingTimer = setTimeout(function () {
-      loveLetter.classList.add('letter-leaving');
-      var fadeDuration = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1000;
-      var fade = loveLetter.animate([{ opacity: 1 }, { opacity: 0 }], {
-        duration: fadeDuration, easing: 'ease-in-out', fill: 'forwards'
-      });
-      fade.onfinish = function () {
-        loveLetter.hidden = true;
-        document.getElementById('memory-photos').replaceChildren();
-        showFinalMemories();
-        document.getElementById('replay-btn').hidden = false;
-      };
-    }, readingDelay);
-  }
-
-  function showFinalMemories() {
-    var ending = document.getElementById('final-memories');
-    var featuredPhotos = Array.from(ending.querySelectorAll('.final-memory-pair img'), function (image) {
-      return image.getAttribute('src');
-    });
-    var orbitPhotos = Array.from(new Set(photos.concat(featuredPhotos, config.extraEndingImages || [])));
-    var orbit = document.getElementById('memory-orbit');
-    var images = orbitPhotos.map(function (path, index) {
-      var image = document.createElement('img');
-      image.alt = '';
-      image.decoding = 'async';
-      image.src = path;
-      image.style.setProperty('--orbit-progress', index / orbitPhotos.length);
-      return image;
-    });
-    orbit.replaceChildren.apply(orbit, images);
-    ending.hidden = false;
-
-    var pairs = ending.querySelectorAll('.final-memory-pair');
-    var duration = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 850;
-    Promise.all(ending.getAnimations().map(function (animation) { return animation.finished; })).then(function () {
-      var fade = pairs[0].animate([{ opacity: 1 }, { opacity: 0 }], {
-        delay: 3000, duration: duration, easing: 'ease-in-out', fill: 'forwards'
-      });
-      fade.onfinish = function () {
-        pairs[0].hidden = true;
-        pairs[1].hidden = false;
-        pairs[1].animate([{ opacity: 0 }, { opacity: 1 }], { duration: duration, easing: 'ease-out' });
-      };
-    });
+    if (loveLetter) loveLetter.classList.add('letter-complete');
+    var replayBtn = document.getElementById('replay-btn');
+    if (replayBtn) replayBtn.hidden = false;
   }
 
   function typeNextCharacter() {
     if (lineIndex >= letters.length) {
-      completeLetter(2800);
+      completeLetter();
       return;
     }
     if (characterIndex >= letters[lineIndex].length) {
@@ -243,7 +198,7 @@
     clearTimeout(typingTimer);
     lineIndex = letters.length;
     letterNodes.forEach(function (node, index) { node.textContent = letterLines[index]; });
-    completeLetter(5500);
+    completeLetter();
   }
   document.getElementById('finish-letter').addEventListener('click', finishLetter);
 
@@ -349,7 +304,6 @@
   window.addEventListener('pagehide', function () {
     clearTimeout(sceneTimer);
     clearTimeout(typingTimer);
-    clearTimeout(letterEndingTimer);
     memoriesRunning = false;
     memoryTimers.forEach(clearTimeout);
     song.pause();

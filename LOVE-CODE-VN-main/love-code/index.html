@@ -8,7 +8,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Một lời chúc sinh nhật dành riêng cho Chị yêu.">
   <link rel="icon" href="爱心.png" type="image/png">
-  <link rel="stylesheet" href="birthday-scenes.css?v=chi-yeu-5">
+  <link rel="stylesheet" href="birthday-scenes.css?v=chi-iu-template-1">
   <!--     https://github.com/he-weilai/love-code -->
   <style>
     html,
@@ -362,7 +362,7 @@
 
 <body>
   <div id="welcome">
-    <p>Happy birtday chị Vân</p>
+    <p>Một món quà nhỏ dành cho chị Vân ♡</p>
     <button id="open-gift" type="button">Mở quà ♡</button>
   </div>
   <canvas id="heart" width="1920" height="947"></canvas>
@@ -398,47 +398,21 @@
       <h2 id="letter-heading">Chị yêu ♡</h2>
       <div id="letter-text" aria-hidden="true"></div>
       <p id="letter-accessible" class="sr-only"></p>
-      <div class="letter-footer"><span class="letter-signature">Thương chị</span>
+      <div class="letter-footer"><span class="letter-signature">Thương chị <img class="letter-kiss"
+            src="assets/lipstick-kiss.svg" alt="Dấu hôn son"></span>
         <div class="letter-candle-cluster" aria-hidden="true"><i class="letter-candle"></i><i
             class="letter-candle"></i><i class="letter-candle"></i></div><button id="finish-letter" type="button">Đọc
           trọn lời chúc</button>
       </div>
     </article>
-    <section id="final-memories" aria-label="Kỷ niệm sinh nhật" hidden>
-      <div id="memory-orbit" aria-hidden="true"></div>
-      <div class="final-memory-pair">
-        <figure>
-          <img src="assets/memories/1796837039759_2296212588436614456_5864258213777710215_d2d0ff485b774a62abc0a09fdbca68c4.jpg"
-            alt="Ba ảnh ghép từ chuyến đi và bữa ăn cùng nhau" width="1422" height="2560" decoding="async">
-          <figcaption><time datetime="2024-12-09">09/12/2024</time></figcaption>
-        </figure>
-        <figure>
-          <img src="assets/memories/1796837039715_2296212588436614456_5864258213777710215_59863608f5a099f7512b6f0782f14732.jpg"
-            alt="Bốn chị em chụp ảnh bên bánh sinh nhật" width="2560" height="1920" decoding="async">
-          <figcaption><time datetime="2026-12-09">09/12/2026</time></figcaption>
-        </figure>
-      </div>
-      <div class="final-memory-pair" hidden>
-        <figure>
-          <img src="assets/memories/1796837039794_2296212588436614456_5864258213777710215_4e4996a71196e4996dfc1dca419781fb.jpg"
-            alt="Mọi người cùng nâng ly trong bữa ăn năm 2024" width="1920" height="2560" decoding="async">
-          <figcaption><time datetime="2024-12-09">09/12/2024</time></figcaption>
-        </figure>
-        <figure>
-          <img src="assets/memories/1796837039646_2296212588436614456_5864258213777710215_eea3279df639a5c0a6a8e875bd438155.jpg"
-            alt="Chị Vân cầm bánh kem sinh nhật" width="1920" height="2560" decoding="async">
-          <figcaption><time datetime="2026-12-09">09/12/2026</time></figcaption>
-        </figure>
-      </div>
-    </section>
     <div class="letter-outside-action">
       <button id="replay-btn" type="button" hidden>↺ Xem lại từ đầu</button>
     </div>
   </section>
   <audio id="love-song" preload="auto"></audio>
   <button id="music-toggle" type="button" aria-pressed="false">♫ Bật nhạc sinh nhật</button>
-  <script src="media-config.js?v=chi-yeu-4"></script>
-  <script src="birthday-scenes.js?v=chi-yeu-5"></script>
+  <script src="media-config.js?v=chi-iu-template-1"></script>
+  <script src="birthday-scenes.js?v=chi-iu-template-1"></script>
   <script>
     var birthdayStarted = false;
     var experienceStarted = false;

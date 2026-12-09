@@ -8,7 +8,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Một lời chúc sinh nhật dành riêng cho Chị yêu.">
   <link rel="icon" href="爱心.png" type="image/png">
-  <link rel="stylesheet" href="birthday-scenes.css?v=thiep-chi-1">
+  <link rel="stylesheet" href="birthday-scenes.css?v=chi-iu-template-1">
   <!--     https://github.com/he-weilai/love-code -->
   <style>
     html,
@@ -362,7 +362,7 @@
 
 <body>
   <div id="welcome">
-    <p>Một món quà nhỏ em gửi chị ♡</p>
+    <p>Một món quà nhỏ dành cho chị Vân ♡</p>
     <button id="open-gift" type="button">Mở quà ♡</button>
   </div>
   <canvas id="heart" width="1920" height="947"></canvas>
@@ -381,6 +381,7 @@
         </div>
         <div class="candle"></div>
       </div>
+      <p class="eyebrow">09/12</p>
       <h1>Chúc mừng sinh nhật<span>Chị yêu</span></h1>
       <p class="dedication">Thêm một tuổi mới, thêm ngàn điều hạnh phúc ♡</p>
       <div class="blow-action">
@@ -397,7 +398,8 @@
       <h2 id="letter-heading">Chị yêu ♡</h2>
       <div id="letter-text" aria-hidden="true"></div>
       <p id="letter-accessible" class="sr-only"></p>
-      <div class="letter-footer"><span class="letter-signature">Thương chị, em ♡</span>
+      <div class="letter-footer"><span class="letter-signature">Thương chị <img class="letter-kiss"
+            src="assets/lipstick-kiss.svg" alt="Dấu hôn son"></span>
         <div class="letter-candle-cluster" aria-hidden="true"><i class="letter-candle"></i><i
             class="letter-candle"></i><i class="letter-candle"></i></div><button id="finish-letter" type="button">Đọc
           trọn lời chúc</button>
@@ -407,9 +409,10 @@
       <button id="replay-btn" type="button" hidden>↺ Xem lại từ đầu</button>
     </div>
   </section>
+  <audio id="love-song" preload="auto"></audio>
   <button id="music-toggle" type="button" aria-pressed="false">♫ Bật nhạc sinh nhật</button>
-  <script src="media-config.js?v=thiep-chi-1"></script>
-  <script src="birthday-scenes.js?v=thiep-chi-1"></script>
+  <script src="media-config.js?v=chi-iu-template-1"></script>
+  <script src="birthday-scenes.js?v=chi-iu-template-1"></script>
   <script>
     var birthdayStarted = false;
     var experienceStarted = false;
@@ -446,7 +449,7 @@
       [77, .75], [77, .25], [76, 1], [72, 1], [74, 1], [72, 3]
     ];
     function scheduleMusic() {
-      if (!musicEnabled || !birthdayStarted || audioContext.state !== 'running') return;
+      if (!musicEnabled || !birthdayStarted || BirthdayScenes.candleBlown || audioContext.state !== 'running') return;
       while (nextNoteTime < audioContext.currentTime + .5) {
         var note = melody[noteIndex];
         var duration = note[1] * .43;
@@ -474,6 +477,10 @@
       musicTimer = setInterval(scheduleMusic, 200);
     }
     musicButton.addEventListener('click', async function () {
+      if (BirthdayScenes.candleBlown) {
+        BirthdayScenes.toggleSong();
+        return;
+      }
       try {
         if (!audioContext) audioContext = new (window.AudioContext || window.webkitAudioContext)();
         if (musicEnabled) {
