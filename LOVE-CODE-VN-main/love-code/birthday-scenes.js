@@ -155,7 +155,7 @@
   var lineIndex = 0;
   var characterIndex = 0;
   var letters = [];
-  var endingTimer;
+  var endingTimer, pairTimer, pairSwapTimer;
   function completeLetter() {
     var finishBtn = document.getElementById('finish-letter');
     if (finishBtn) finishBtn.hidden = true;
@@ -187,6 +187,17 @@
       orbit.appendChild(frame);
     });
     requestAnimationFrame(function(){ ending.classList.add('visible'); });
+    var firstPair = ending.querySelector('.final-pair:not(.final-pair-next)');
+    var nextPair = ending.querySelector('.final-pair-next');
+    // Give the first pair three full seconds at full opacity.
+    pairTimer = setTimeout(function() {
+      firstPair.classList.add('pair-fade-out');
+      pairSwapTimer = setTimeout(function() {
+        firstPair.hidden = true;
+        nextPair.hidden = false;
+        nextPair.classList.add('pair-fade-in');
+      }, 1000);
+    }, 4600);
     document.getElementById('replay-btn').hidden = false;
   }
 
@@ -329,6 +340,8 @@
 
   window.addEventListener('pagehide', function () {
     clearTimeout(endingTimer);
+    clearTimeout(pairTimer);
+    clearTimeout(pairSwapTimer);
     clearTimeout(sceneTimer);
     clearTimeout(typingTimer);
     memoriesRunning = false;

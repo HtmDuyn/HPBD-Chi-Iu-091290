@@ -861,3 +861,13 @@ body.letter-active #birthday {
 @keyframes memory-orbit-run { from { offset-distance:0%; } to { offset-distance:100%; } }
 @media(max-width:620px){ .final-pair {width:82vw;} .final-pair img {height:min(33vh,240px);} #memory-orbit figure {width:clamp(30px,8.5vw,55px);height:clamp(40px,11vw,70px);} .final-caption {max-width:76%;} }
 @media(prefers-reduced-motion:reduce){#memory-orbit figure{animation:none;offset-distance:calc(var(--phase) * 100%);} }
+
+.final-pair-stage { position:relative; z-index:2; width:min(76vw,860px); display:grid; }
+.final-pair-stage .final-pair { width:100%; grid-area:1/1; }
+.final-pair-stage .final-pair[hidden] { display:none !important; }
+.final-pair.pair-fade-out { animation: pair-disappear 1s ease-in-out both; }
+.final-pair.pair-fade-in { animation: pair-appear 1.3s ease-in-out both; }
+@keyframes pair-disappear { from {opacity:1;} to {opacity:0;} }
+@keyframes pair-appear { from {opacity:0;} to {opacity:1;} }
+@media(max-width:620px){.final-pair-stage{width:82vw;}}
+@media(prefers-reduced-motion:reduce){.final-pair.pair-fade-out,.final-pair.pair-fade-in{animation-duration:.01s;}}
