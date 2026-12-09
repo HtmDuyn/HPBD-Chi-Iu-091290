@@ -880,3 +880,16 @@ body.letter-active #birthday {
 /* Warm dark rose-gold photo frames, consistent throughout the memory scenes. */
 .memory-photo, .final-pair figure, #memory-orbit figure { background: #49302e; border: 1px solid #bd8b65; box-shadow: 0 5px 20px #0008; }
 .final-pair figcaption { color: #ffe1b5; }
+
+/* Classic carved wooden picture frames with warm walnut grain. */
+.memory-photo, .final-pair figure, #memory-orbit figure {
+  background-color:#684128;
+  background-image: repeating-linear-gradient(93deg, #ffffff0b 0px, #24100628 2px, transparent 4px, #d4a36e19 7px, transparent 13px), linear-gradient(125deg,#a47447,#50301e 48%,#80532f 76%,#392216);
+  border: 2px solid #56351f;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px #d2a36b88, inset 0 0 0 4px #3a211966, 0 6px 20px #0009;
+}
+.final-pair figure { padding:clamp(9px,1.5vw,18px); }
+.final-pair img, .memory-photo img, #memory-orbit img { box-shadow:0 0 0 1px #2d1c12, 0 0 0 2px #b78a57; }
+.final-pair figcaption { color:#ffe8cc; text-shadow:0 1px 2px #241309; }
+#memory-orbit figure { padding:5px 5px 10px; }

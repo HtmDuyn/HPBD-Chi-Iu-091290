@@ -200,7 +200,7 @@
           pairSwapTimer = setTimeout(function() {
             window.location.reload();
           }, 1600);
-        }, fadeInDuration + 3000);
+        }, fadeInDuration + 4500);
         return;
       }
       pairTimer = setTimeout(function() {
