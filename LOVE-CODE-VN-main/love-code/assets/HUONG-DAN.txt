@@ -1,0 +1,11 @@
+Thiệp Chị yêu dùng 29 ảnh trong assets/memories.
+Nhạc Ordinary — Alex Warren nằm trong assets/ordinary.mp3.
+Danh sách ảnh và cấu hình nhạc nằm trong media-config.js.
+
+Bấm Thổi nến sẽ tắt ngọn nến và chuyển sang thiệp.
+Nhạc được mở âm thanh đúng lúc thiệp xuất hiện, bắt đầu từ giây 35.
+Không cần YouTube, Internet hoặc chọn file.
+Nút nhạc cho phép tắt/bật trong cảnh thiệp.
+
+Mỗi ảnh: hiện rõ dần 1 giây, giữ rõ 4 giây, mờ đi 1,4 giây.
+Các ảnh xuất hiện lần lượt phía sau lá thư. Khi lời chúc hiện đủ, lá thư mờ dần rồi hai ảnh kỷ niệm ngày 09/12/2024 và 09/12/2026 hiện lên. Sau 3 giây, cặp ảnh này mờ đi và chuyển sang hai ảnh tiếp theo. Vòng 29 ảnh nhỏ tiếp tục chạy quanh trong lúc chuyển.
