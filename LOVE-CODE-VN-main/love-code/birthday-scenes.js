@@ -187,17 +187,22 @@
       orbit.appendChild(frame);
     });
     requestAnimationFrame(function(){ ending.classList.add('visible'); });
-    var firstPair = ending.querySelector('.final-pair:not(.final-pair-next)');
-    var nextPair = ending.querySelector('.final-pair-next');
-    // Give the first pair three full seconds at full opacity.
-    pairTimer = setTimeout(function() {
-      firstPair.classList.add('pair-fade-out');
-      pairSwapTimer = setTimeout(function() {
-        firstPair.hidden = true;
-        nextPair.hidden = false;
-        nextPair.classList.add('pair-fade-in');
-      }, 1000);
-    }, 4600);
+    var pairs = Array.from(ending.querySelectorAll('.final-pair'));
+    function advancePair(index, fadeInDuration) {
+      if (index + 1 >= pairs.length) return;
+      pairTimer = setTimeout(function() {
+        var current = pairs[index], next = pairs[index + 1];
+        current.classList.remove('pair-fade-in');
+        current.classList.add('pair-fade-out');
+        pairSwapTimer = setTimeout(function() {
+          current.hidden = true;
+          next.hidden = false;
+          next.classList.add('pair-fade-in');
+          advancePair(index + 1, 1300);
+        }, 1000);
+      }, fadeInDuration + 3000);
+    }
+    advancePair(0, 1600);
     document.getElementById('replay-btn').hidden = false;
   }
 
